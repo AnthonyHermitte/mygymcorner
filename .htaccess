@@ -1,35 +1,38 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^ylmqpll\.cluster130\.hosting\.ovh\.net$ [NC]
+RewriteRule ^(.*)$ https://mygymcorner.com/$1 [R=301,L]
 # =====================================================================
-# GYMCORNER — configuration Apache (hébergement mutualisé OVH)
+# GYMCORNER ??? configuration Apache (h??bergement mutualis?? OVH)
 # =====================================================================
 
 Options -Indexes
 DirectoryIndex index.html
 
-# ---------- HTTPS forcé + redirection vers www ----------
+# ---------- HTTPS forc?? + redirection vers www ----------
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # http → https
+  # http ??? https
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://www.mygymcorner.com%{REQUEST_URI} [L,R=301]
 
-  # mygymcorner.com → www.mygymcorner.com
+  # mygymcorner.com ??? www.mygymcorner.com
   RewriteCond %{HTTP_HOST} ^mygymcorner\.com$ [NC]
   RewriteRule ^ https://www.mygymcorner.com%{REQUEST_URI} [L,R=301]
 
-  # /index.html → /
+  # /index.html ??? /
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
   RewriteRule ^index\.html$ / [L,R=301]
 
-  # Anciennes URL Shopify → bonnes pages
+  # Anciennes URL Shopify ??? bonnes pages
   RewriteRule ^products/towel/?$ /produit.html [L,R=301]
   RewriteRule ^products/.*$ /produit.html [L,R=301]
   RewriteRule ^collections/.*$ /produit.html [L,R=301]
   RewriteRule ^pages/contact/?$ /contact.html [L,R=301]
   RewriteRule ^pages/faq/?$ /faq.html [L,R=301]
 
-  # Ancienne landing page (supprimée) → page produit
+  # Ancienne landing page (supprim??e) ??? page produit
   RewriteRule ^landing\.html$ /produit.html [L,R=301]
   RewriteRule ^policies/refund-policy/?$ /cgv.html [L,R=301]
   RewriteRule ^policies/terms-of-service/?$ /cgv.html [L,R=301]
@@ -38,7 +41,7 @@ DirectoryIndex index.html
   RewriteRule ^policies/legal-notice/?$ /mentions-legales.html [L,R=301]
 </IfModule>
 
-# ---------- Page 404 personnalisée ----------
+# ---------- Page 404 personnalis??e ----------
 ErrorDocument 404 /404.html
 
 # ---------- Types MIME modernes ----------
@@ -73,7 +76,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
-  # config.js change souvent : le navigateur revérifie à chaque visite
+  # config.js change souvent : le navigateur rev??rifie ?? chaque visite
   <FilesMatch "config\.js$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
@@ -81,7 +84,7 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "no-cache"
   </FilesMatch>
 
-  # Sécurité
+  # S??curit??
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -89,7 +92,8 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# Protège les fichiers sensibles éventuels
+# Prot??ge les fichiers sensibles ??ventuels
 <FilesMatch "^\.|\.(md|py|log|bak)$">
   Require all denied
 </FilesMatch>
+

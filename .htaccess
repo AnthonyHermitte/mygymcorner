@@ -1,0 +1,95 @@
+# =====================================================================
+# GYMCORNER — configuration Apache (hébergement mutualisé OVH)
+# =====================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+
+# ---------- HTTPS forcé + redirection vers www ----------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http → https
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://www.mygymcorner.com%{REQUEST_URI} [L,R=301]
+
+  # mygymcorner.com → www.mygymcorner.com
+  RewriteCond %{HTTP_HOST} ^mygymcorner\.com$ [NC]
+  RewriteRule ^ https://www.mygymcorner.com%{REQUEST_URI} [L,R=301]
+
+  # /index.html → /
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [L,R=301]
+
+  # Anciennes URL Shopify → bonnes pages
+  RewriteRule ^products/towel/?$ /produit.html [L,R=301]
+  RewriteRule ^products/.*$ /produit.html [L,R=301]
+  RewriteRule ^collections/.*$ /produit.html [L,R=301]
+  RewriteRule ^pages/contact/?$ /contact.html [L,R=301]
+  RewriteRule ^pages/faq/?$ /faq.html [L,R=301]
+
+  # Ancienne landing page (supprimée) → page produit
+  RewriteRule ^landing\.html$ /produit.html [L,R=301]
+  RewriteRule ^policies/refund-policy/?$ /cgv.html [L,R=301]
+  RewriteRule ^policies/terms-of-service/?$ /cgv.html [L,R=301]
+  RewriteRule ^policies/shipping-policy/?$ /cgv.html [L,R=301]
+  RewriteRule ^policies/privacy-policy/?$ /confidentialite.html [L,R=301]
+  RewriteRule ^policies/legal-notice/?$ /mentions-legales.html [L,R=301]
+</IfModule>
+
+# ---------- Page 404 personnalisée ----------
+ErrorDocument 404 /404.html
+
+# ---------- Types MIME modernes ----------
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ---------- Compression gzip ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ---------- Cache navigateur ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # config.js change souvent : le navigateur revérifie à chaque visite
+  <FilesMatch "config\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Sécurité
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Protège les fichiers sensibles éventuels
+<FilesMatch "^\.|\.(md|py|log|bak)$">
+  Require all denied
+</FilesMatch>

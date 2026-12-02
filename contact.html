@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact | GYMCORNER</title>
+  <meta name="description" content="Une question sur la serviette GYMCORNER ou sur votre commande ? Écrivez-nous via le formulaire ou par e-mail.">
+  <link rel="canonical" href="https://www.mygymcorner.com/contact.html">
+  <meta name="theme-color" content="#F4F0E8">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph / réseaux sociaux -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GYMCORNER">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Contact | GYMCORNER">
+  <meta property="og:description" content="Une question sur la serviette GYMCORNER ou sur votre commande ? Écrivez-nous via le formulaire ou par e-mail.">
+  <meta property="og:url" content="https://www.mygymcorner.com/contact.html">
+  <meta property="og:image" content="https://www.mygymcorner.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo GYMCORNER sur une photo de serviettes posées sur un banc de musculation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@mygymcorner">
+  <meta name="twitter:title" content="Contact | GYMCORNER">
+  <meta name="twitter:description" content="Une question sur la serviette GYMCORNER ou sur votre commande ? Écrivez-nous via le formulaire ou par e-mail.">
+  <meta name="twitter:image" content="https://www.mygymcorner.com/assets/img/og-image.jpg">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Active les animations seulement si JS est là et si l'utilisateur ne préfère pas réduire les mouvements.
+       Astuce : ajoutez ?motion=reduce à l'adresse pour tester le mode "mouvement réduit". -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /motion=reduce/.test(location.search);
+      window.GC_REDUCE = reduce;
+      if (!reduce) d.classList.add('motion');
+      
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css?v=20261120d">
+
+  <!-- 📊 Emplacement réservé : si vous ajoutez des analytics un jour, il faudra un bandeau de consentement (voir README). -->
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- HEADER : identique sur toutes les pages (seul aria-current="page" change, sur le lien de la page en cours) -->
+  <header class="header is-scrolled" id="top">
+    <div class="container header__inner">
+      <a class="header__logo" href="./" aria-label="GYMCORNER — accueil">
+        <img src="assets/img/logo-wordmark-blanc.webp" width="900" height="190" alt="GYMCORNER">
+      </a>
+      <nav class="header__nav" aria-label="Navigation principale">
+        <a class="link" href="./">Accueil</a>
+        <a class="link" href="presentation.html">Présentation</a>
+        <a class="link" href="produit.html">Produit</a>
+        <a class="link" href="faq.html">FAQ</a>
+        <a class="link" href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <a class="btn btn--volt btn--sm header__cta" href="produit.html"><span class="btn__fill"></span><span class="btn__label">Commander — <span data-gc="price-default">22,90 €</span></span></a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav aria-label="Navigation mobile">
+        <a class="display" href="./">Accueil</a>
+        <a class="display" href="presentation.html">Présentation</a>
+        <a class="display" href="produit.html">Produit</a>
+        <a class="display" href="faq.html">FAQ</a>
+        <a class="display" href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="btn btn--volt" href="produit.html"><span class="btn__fill"></span><span class="btn__label">Commander</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+  <!-- /HEADER -->
+
+  <main id="main">
+    <section class="page-hero grain" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1 class="display h-xl" id="page-title" data-split>Une question ? Écrivez-nous.</h1>
+        <p class="lead" data-fade>Commande, produit, partenariat : un message suffit.</p>
+      </div>
+    </section>
+
+    <section class="section grain" aria-label="Formulaire de contact" style="padding-top:0">
+      <div class="container grid-12 contact__grid">
+        <div class="contact__form">
+          <!-- Messages affichés après l'envoi (contact.php redirige avec ?envoye=1 ou ?erreur=1) -->
+          <div class="form-msg form-msg--ok" data-form-ok role="status" hidden>
+            <svg viewBox="0 0 26 26" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5"/></svg>
+            <div><strong>Message envoyé.</strong><br><span class="muted">Merci, nous vous répondons par e-mail.</span></div>
+          </div>
+          <div class="form-msg form-msg--err" data-form-err role="alert" hidden>
+            <svg viewBox="0 0 26 26" fill="none" stroke="#FF8A8A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M13 7v8M13 19v.5"/></svg>
+            <div><strong>Le message n'a pas pu être envoyé.</strong><br><span class="muted">Vérifiez les champs, ou écrivez-nous directement à <a class="link" data-gc="email-link" href="mailto:contact.gymcorner@gmail.com"><span data-gc="email">contact.gymcorner@gmail.com</span></a>.</span></div>
+          </div>
+
+          <form action="contact.php" method="post" data-contact-form>
+            <div class="field-row">
+              <div class="field"><label for="c-name">Nom</label><input id="c-name" name="nom" type="text" autocomplete="name" required maxlength="100"></div>
+              <div class="field"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+            </div>
+            <div class="field">
+              <label for="c-subject">Sujet</label>
+              <select id="c-subject" name="sujet" required>
+                <option value="Commande">Commande</option>
+                <option value="Question produit">Question produit</option>
+                <option value="Partenariat">Partenariat</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" required maxlength="5000"></textarea></div>
+
+            <!-- Anti-spam : champ invisible (les robots le remplissent) + heure d'affichage du formulaire -->
+            <div class="hp" aria-hidden="true"><label for="c-website">Ne pas remplir</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" name="ts" value="">
+
+            <label class="consent"><input type="checkbox" name="consentement" value="1" required>
+              <span>J'accepte que mes données soient utilisées pour répondre à ma demande, conformément à la <a class="link" href="confidentialite.html">politique de confidentialité</a>.</span></label>
+
+            <button class="btn btn--volt btn--lg" type="submit"><span class="btn__fill"></span><span class="btn__label">Envoyer le message</span><span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></button>
+          </form>
+        </div>
+
+        <aside class="contact__aside">
+          <div class="contact-card">
+            <h2>Par e-mail</h2>
+            <a class="footer__mail link" data-gc="email-link" href="mailto:contact.gymcorner@gmail.com"><span data-gc="email">contact.gymcorner@gmail.com</span></a>
+            <p>Si le formulaire ne fonctionne pas, écrivez-nous directement à cette adresse.</p>
+          </div>
+          <div class="contact-card">
+            <h2>Délai de réponse</h2>
+            <p><span class="todo">[À COMPLÉTER : ex. sous 48 h ouvrées]</span></p>
+          </div>
+          <div class="contact-card">
+            <h2>Une commande ?</h2>
+            <p>Indiquez l'e-mail utilisé lors du paiement et, si possible, la date de la commande.</p>
+          </div>
+          <div class="contact-card">
+            <h2>Réseaux</h2>
+            <div class="socials" data-socials></div>
+            <p data-socials-empty hidden><span class="todo">[À COMPLÉTER]</span> liens réseaux dans config.js</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER : identique sur toutes les pages -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__col footer__col--wide">
+          <h2 class="footer__title">Contact</h2>
+          <a class="footer__mail link" data-gc="email-link" href="mailto:contact.gymcorner@gmail.com"><span data-gc="email">contact.gymcorner@gmail.com</span></a>
+          <p class="muted" style="margin-top:14px">Une question ? <a class="link" href="contact.html">Écrivez-nous</a>.</p>
+        </div>
+        <div class="footer__col">
+          <h2 class="footer__title">Navigation</h2>
+          <ul>
+            <li><a class="link" href="./">Accueil</a></li>
+            <li><a class="link" href="presentation.html">Présentation</a></li>
+            <li><a class="link" href="produit.html">Produit</a></li>
+            <li><a class="link" href="faq.html">FAQ</a></li>
+            <li><a class="link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2 class="footer__title">Informations</h2>
+          <ul>
+            <li><a class="link" href="cgv.html">CGV · Livraison · Retours</a></li>
+            <li><a class="link" href="mentions-legales.html">Mentions légales</a></li>
+            <li><a class="link" href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </div>
+        <div class="footer__col footer__col--sm">
+          <h2 class="footer__title">Suivez-nous</h2>
+          <div class="socials" data-socials></div>
+          <p class="muted" data-socials-empty hidden><span class="todo">[À COMPLÉTER]</span> liens dans config.js</p>
+        </div>
+      </div>
+      <div class="footer__word display" aria-hidden="true">GYMCORNER</div>
+      <div class="footer__bottom">
+        <span>© 2026 GYMCORNER</span>
+        <ul>
+          <li><a class="link" href="mentions-legales.html">Mentions légales</a></li>
+          <li><a class="link" href="cgv.html">CGV</a></li>
+          <li><a class="link" href="confidentialite.html">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- /FOOTER -->
+
+  <!-- SCRIPTS : identiques sur toutes les pages -->
+  <script src="config.js"></script>
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/vendor/SplitText.min.js" defer></script>
+  <script src="assets/js/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/lenis.js?v=20261120d" defer></script>
+  <script src="assets/js/checkout.js?v=20261120d" defer></script>
+  <script src="assets/js/animations.js?v=20261120d" defer></script>
+  <script src="assets/js/main.js?v=20261120d" defer></script>
+</body>
+</html>

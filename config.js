@@ -20,6 +20,17 @@ window.GC_CONFIG = {
 
   currency: "EUR",
 
+  /* DOLLARS (le visiteur peut choisir € ou $ en haut du site)
+     - Par défaut, le prix en dollars = prix en euros × "rate" (taux EUR → USD).
+       ⚠️ Mettez ce taux à jour de temps en temps (ex. sur xe.com).
+     - Pour fixer vous-même un prix en dollars, ajoutez  priceUSD: 26.90  à une variante.
+     - Pour encaisser vraiment en dollars, créez un lien Stripe en USD et ajoutez
+       stripeLinkUSD: "https://buy.stripe.com/..."  à la variante. Sans ce lien,
+       le paiement reste en euros et un message le dit au client. */
+  currencies: {
+    USD: { rate: 1.16 }   // ← taux approximatif, à vérifier
+  },
+
   // Variante sélectionnée à l'ouverture de la page
   defaultVariant: "noir-40x100",
 

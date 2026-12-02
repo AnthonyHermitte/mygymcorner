@@ -8,6 +8,7 @@
    sur les pages qui ne les contiennent pas.
    ===================================================================== */
 window.GC = window.GC || {};
+if (!window.GC.t) window.GC.t = function (s) { return s; };   // traductions (i18n.js)
 
 (function (GC) {
   var CFG = window.GC_CONFIG || {};
@@ -56,7 +57,7 @@ window.GC = window.GC || {};
     var NAMES = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', facebook: 'Facebook', x: 'X (Twitter)' };
     var s = CFG.socials || {};
     var out = Object.keys(ICONS).filter(function (k) { return s[k]; }).map(function (k) {
-      return '<a href="' + s[k] + '" target="_blank" rel="noopener" aria-label="GYMCORNER sur ' + NAMES[k] + '">' + ICONS[k] + '</a>';
+      return '<a href="' + s[k] + '" target="_blank" rel="noopener" aria-label="GYMCORNER — ' + NAMES[k] + '">' + ICONS[k] + '</a>';
     }).join('');
     document.querySelectorAll('[data-socials]').forEach(function (box) { box.innerHTML = out; });
     document.querySelectorAll('[data-socials-empty]').forEach(function (el) { el.hidden = !!out; });
@@ -118,7 +119,7 @@ window.GC = window.GC || {};
     var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
     section.querySelector('[data-reviews]').innerHTML = r.items.map(function (it) {
       var n = Math.max(0, Math.min(5, it.rating || 5));
-      return '<article class="review"><div class="review__stars" aria-label="' + n + ' sur 5">' + '★★★★★'.slice(0, n) + '</div>' +
+      return '<article class="review"><div class="review__stars" aria-label="' + n + ' / 5">' + '★★★★★'.slice(0, n) + '</div>' +
         '<p style="margin:14px 0">' + esc(it.text || '') + '</p><p class="muted">' + esc(it.name || '') + (it.date ? ' · ' + esc(it.date) : '') + '</p></article>';
     }).join('');
   }
@@ -147,7 +148,7 @@ window.GC = window.GC || {};
     if (!burger || !menu) return;
     function set(open) {
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      burger.setAttribute('aria-label', open ? GC.t('Fermer le menu') : GC.t('Ouvrir le menu'));
       menu.classList.toggle('is-open', open);
       menu.setAttribute('aria-hidden', String(!open));
       if (open) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');

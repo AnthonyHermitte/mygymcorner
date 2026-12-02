@@ -8,10 +8,11 @@ window.GC = window.GC || {};
 (function (GC) {
   var CFG = window.GC_CONFIG;
 
-  // Format des prix en euros, à la française : 22,90 €
-  GC.formatPrice = function (n) {
-    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: (CFG && CFG.currency) || 'EUR' }).format(n);
+  // Format des prix : défini dans i18n.js (langue + devise choisies). Repli : euros à la française.
+  if (!GC.formatPrice) GC.formatPrice = function (n) {
+    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n);
   };
+  var t = GC.t || function (s) { return s; };
 
   /* Tailles disponibles pour chaque photo de la galerie (générées par tools/build_assets.py).
      [largeurs disponibles], largeur, hauteur, cover = photo plein cadre (fond sombre) */
@@ -83,6 +84,7 @@ window.GC = window.GC || {};
     var $pay = root.querySelector('[data-pay]');
     var $payLabel = root.querySelector('[data-pay-label]');
     var $paypal = root.querySelector('[data-paypal]');
+    var $payNote = root.querySelector('[data-pay-note]');
     var $slides = root.querySelector('[data-buy-slides]');
     var $thumbs = root.querySelector('[data-buy-thumbs]');
     var $dots = root.querySelector('[data-buy-dots]');
@@ -93,8 +95,8 @@ window.GC = window.GC || {};
     // ----- Pastilles couleur -----
     $colors.innerHTML = colors.map(function (c) {
       var hex = (CFG.colors && CFG.colors[c]) || '#888';
-      return '<label class="swatch" title="' + c + '">' +
-        '<input type="radio" name="color" value="' + c + '"' + (c === state.color ? ' checked' : '') + ' aria-label="Couleur ' + c + '">' +
+      return '<label class="swatch" title="' + t(c) + '">' +
+        '<input type="radio" name="color" value="' + c + '"' + (c === state.color ? ' checked' : '') + ' aria-label="' + t('Couleur') + ' ' + t(c) + '">' +
         '<span class="swatch__dot" style="--c:' + hex + '"></span><span class="swatch__ring"></span></label>';
     }).join('');
 
@@ -120,15 +122,15 @@ window.GC = window.GC || {};
       var names = galleryNames();
       $slides.innerHTML = names.map(function (n, i) {
         var part = n.split('-').slice(1).join('-');
-        var alt = 'Serviette GYMCORNER ' + state.color.toLowerCase() + ' — ' + (ALT[part] || 'photo produit');
+        var alt = t('Serviette GYMCORNER') + ' ' + t(state.color).toLowerCase() + ' — ' + t(ALT[part] || 'photo produit');
         var cover = IMAGES[n] && IMAGES[n].cover ? ' is-cover' : '';
-        return '<div class="buy__slide' + cover + '" role="group" aria-roledescription="photo" aria-label="' + (i + 1) + ' sur ' + names.length + '">' +
+        return '<div class="buy__slide' + cover + '" role="group" aria-roledescription="photo" aria-label="' + (i + 1) + ' / ' + names.length + '">' +
           picture(n, alt, '(min-width: 1100px) 55vw, 100vw', i === 0) + '</div>';
       }).join('');
       $thumbs.innerHTML = names.map(function (n, i) {
         var meta = IMAGES[n];
         if (!meta) return '';
-        return '<button type="button" aria-label="Voir la photo ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' +
+        return '<button type="button" aria-label="' + t('Voir la photo') + ' ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '>' +
           '<img src="assets/img/' + n + '-' + meta.w[0] + '.webp" width="' + meta.W + '" height="' + meta.H + '" alt="" loading="lazy"></button>';
       }).join('');
       $dots.innerHTML = names.map(function (_, i) { return '<span' + (i === 0 ? ' class="is-active"' : '') + '></span>'; }).join('');
@@ -182,12 +184,12 @@ window.GC = window.GC || {};
     function update(animate) {
       var id = currentId();
       var v = id && CFG.variants[id];
-      $colorLabel.textContent = state.color;
+      $colorLabel.textContent = t(state.color);
       $sizeLabel.textContent = state.size;
       if (!v) return;
 
       var txt = GC.formatPrice(v.price);
-      if ($buybarPrice) $buybarPrice.textContent = txt + ' · ' + v.color + ' ' + v.size;
+      if ($buybarPrice) $buybarPrice.textContent = txt + ' · ' + t(v.color) + ' ' + v.size;
       if (animate && lastPrice !== null && lastPrice !== txt && !GC.reduce && typeof gsap !== 'undefined') {
         // Le prix "roule" : l'ancien monte, le nouveau arrive par le bas
         gsap.timeline()
@@ -199,18 +201,28 @@ window.GC = window.GC || {};
       }
       lastPrice = txt;
 
-      // Stripe
-      if (isPlaceholder(v.stripeLink)) {
+      // Stripe : en dollars, on utilise le lien "stripeLinkUSD" s'il existe ; sinon le lien en euros
+      var usd = GC.currency === 'USD';
+      var link = usd && !isPlaceholder(v.stripeLinkUSD) ? v.stripeLinkUSD : v.stripeLink;
+      var chargedInEur = link === v.stripeLink;
+      if ($payNote) {
+        $payNote.hidden = !(usd && chargedInEur);
+        $payNote.textContent = usd && chargedInEur
+          ? t('Prix en dollars donné à titre indicatif. Le paiement est encaissé en euros :') + ' ' +
+            new Intl.NumberFormat(GC.locale || 'fr-FR', { style: 'currency', currency: 'EUR' }).format(v.price) + '.'
+          : '';
+      }
+      if (isPlaceholder(link)) {
         $pay.setAttribute('aria-disabled', 'true');
         $pay.removeAttribute('href');
         $pay.setAttribute('role', 'link');
-        $payLabel.textContent = 'Paiement bientôt disponible';
+        $payLabel.textContent = t('Paiement bientôt disponible');
       } else {
-        var sep = v.stripeLink.indexOf('?') > -1 ? '&' : '?';
-        $pay.href = v.stripeLink + sep + 'client_reference_id=' + encodeURIComponent(id) + '&locale=fr';
+        var sep = link.indexOf('?') > -1 ? '&' : '?';
+        $pay.href = link + sep + 'client_reference_id=' + encodeURIComponent(id) + '&locale=' + (GC.lang || 'fr');
         $pay.removeAttribute('aria-disabled');
         $pay.removeAttribute('role');
-        $payLabel.textContent = 'Payer — ' + txt;
+        $payLabel.textContent = t('Payer') + ' — ' + txt;
       }
       // PayPal (optionnel)
       if (v.paypalLink && !isPlaceholder(v.paypalLink)) {

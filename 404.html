@@ -43,7 +43,8 @@
       
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261120d">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20261202">
+  <script src="/assets/js/i18n.js?v=20261202"></script>
 
   <!-- 📊 Emplacement réservé : si vous ajoutez des analytics un jour, il faudra un bandeau de consentement (voir README). -->
 </head>
@@ -64,6 +65,7 @@
         <a class="link" href="/contact.html">Contact</a>
       </nav>
       <a class="btn btn--volt btn--sm header__cta" href="/produit.html"><span class="btn__fill"></span><span class="btn__label">Commander — <span data-gc="price-default">22,90 €</span></span></a>
+      <div class="langcur" data-langcur></div>
       <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
@@ -137,14 +139,15 @@
   <!-- /FOOTER -->
 
   <!-- SCRIPTS : identiques sur toutes les pages -->
+  <script>GC.i18n && GC.i18n.run();</script>
   <script src="/config.js"></script>
   <script src="/assets/js/vendor/gsap.min.js" defer></script>
   <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/assets/js/vendor/SplitText.min.js" defer></script>
   <script src="/assets/js/vendor/lenis.min.js" defer></script>
-  <script src="/assets/js/lenis.js?v=20261120d" defer></script>
-  <script src="/assets/js/checkout.js?v=20261120d" defer></script>
-  <script src="/assets/js/animations.js?v=20261120d" defer></script>
-  <script src="/assets/js/main.js?v=20261120d" defer></script>
+  <script src="/assets/js/lenis.js?v=20261202" defer></script>
+  <script src="/assets/js/checkout.js?v=20261202" defer></script>
+  <script src="/assets/js/animations.js?v=20261202" defer></script>
+  <script src="/assets/js/main.js?v=20261202" defer></script>
 </body>
 </html>

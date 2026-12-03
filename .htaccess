@@ -49,6 +49,8 @@ DirectoryIndex index.html
   RewriteRule ^policies/shipping-policy/?$ https://www.mygymcorner.com/cgv.html [L,R=301]
   RewriteRule ^policies/privacy-policy/?$ https://www.mygymcorner.com/confidentialite.html [L,R=301]
   RewriteRule ^policies/legal-notice/?$ https://www.mygymcorner.com/mentions-legales.html [L,R=301]
+  RewriteRule ^policies/contact-information/?$ https://www.mygymcorner.com/mentions-legales.html [L,R=301]
+  RewriteRule ^pages/data-sharing-opt-out/?$ https://www.mygymcorner.com/confidentialite.html [L,R=301]
   RewriteRule ^policies(/.*)?$ https://www.mygymcorner.com/cgv.html [L,R=301]
   RewriteRule ^(blogs|pages)(/.*)?$ https://www.mygymcorner.com/ [L,R=301]
 </IfModule>

@@ -1,6 +1,10 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^ylmqpll\.cluster130\.hosting\.ovh\.net$ [NC]
 RewriteRule ^(.*)$ https://mygymcorner.com/$1 [R=301,L]
+
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^ylmqpll\.cluster130\.hosting\.ovh\.net$ [NC]
+RewriteRule ^(.*)$ https://mygymcorner.com/$1 [R=301,L]
 # =====================================================================
 # GYMCORNER ??? configuration Apache (h??bergement mutualis?? OVH)
 # =====================================================================
@@ -8,18 +12,17 @@ RewriteRule ^(.*)$ https://mygymcorner.com/$1 [R=301,L]
 Options -Indexes
 DirectoryIndex index.html
 
-# ---------- HTTPS forc?? + redirection vers www ----------
+# ---------- HTTPS force + domaine racine mygymcorner.com ----------
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
   # http ??? https
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^ https://www.mygymcorner.com%{REQUEST_URI} [L,R=301]
-
-  # mygymcorner.com ??? www.mygymcorner.com
-  RewriteCond %{HTTP_HOST} ^mygymcorner\.com$ [NC]
-  RewriteRule ^ https://www.mygymcorner.com%{REQUEST_URI} [L,R=301]
+  RewriteRule ^ https://mygymcorner.com%{REQUEST_URI} [L,R=301]
+  # www -> mygymcorner.com
+  RewriteCond %{HTTP_HOST} ^www\.mygymcorner\.com$ [NC]
+  RewriteRule ^ https://mygymcorner.com%{REQUEST_URI} [L,R=301]
 
   # /index.html ??? /
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]

@@ -519,5 +519,6 @@ GC_I18N({
  "8. Contact": "8. Contacto",
  "Pour toute question :": "Para qualquer questão:",
  "Si vous choisissez une langue ou une devise, ce choix est mémorisé dans votre navigateur (localStorage) pour les visites suivantes. Il ne contient aucune donnée personnelle et n'est jamais envoyé à nos serveurs ; vous pouvez l'effacer en supprimant les données du site dans votre navigateur.": "Se escolher um idioma ou uma moeda, essa escolha é guardada no seu navegador (localStorage) para as próximas visitas. Não contém nenhum dado pessoal e nunca é enviada para os nossos servidores; pode apagá-la eliminando os dados do site no seu navegador.",
- "Traduction fournie à titre informatif. Seule la version française fait foi.": "Tradução fornecida a título informativo. Apenas a versão francesa faz fé."
+ "Traduction fournie à titre informatif. Seule la version française fait foi.": "Tradução fornecida a título informativo. Apenas a versão francesa faz fé.",
+  "GYMCORNER — serviette de musculation avec poche zippée": "GYMCORNER — toalha de ginásio com bolso com fecho"
 });

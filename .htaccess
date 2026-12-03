@@ -23,34 +23,34 @@ DirectoryIndex index.html
 
   # /index.html -> /
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
-  RewriteRule ^index\.html$ / [L,R=301]
+  RewriteRule ^index\.html$ https://www.mygymcorner.com/ [L,R=301]
 
   # Anciennes URL Shopify avec langue (/en, /es/products/..., etc.)
   # -> meme page sans prefixe, langue choisie via ?lang=
-  RewriteRule ^(en|es|pt|nl)/?$ /?lang=$1 [L,R=301]
-  RewriteRule ^(en|es|pt|nl)/(.+)$ /$2?lang=$1 [L,R=301,QSA]
+  RewriteRule ^(en|es|pt|nl)/?$ https://www.mygymcorner.com/?lang=$1 [L,R=301]
+  RewriteRule ^(en|es|pt|nl)/(.+)$ https://www.mygymcorner.com/$2?lang=$1 [L,R=301,QSA]
   # Langues Shopify non proposees -> version francaise
-  RewriteRule ^(fr|de|it|en-[a-z]{2}|fr-[a-z]{2})/?$ / [L,R=301]
-  RewriteRule ^(fr|de|it|en-[a-z]{2}|fr-[a-z]{2})/(.+)$ /$2 [L,R=301]
+  RewriteRule ^(fr|de|it|en-[a-z]{2}|fr-[a-z]{2})/?$ https://www.mygymcorner.com/ [L,R=301]
+  RewriteRule ^(fr|de|it|en-[a-z]{2}|fr-[a-z]{2})/(.+)$ https://www.mygymcorner.com/$2 [L,R=301]
   # Autres pages Shopify
-  RewriteRule ^(cart|checkout|checkouts|account|search)(/.*)?$ /produit.html [L,R=301]
+  RewriteRule ^(cart|checkout|checkouts|account|search)(/.*)?$ https://www.mygymcorner.com/produit.html [L,R=301]
 
   # Anciennes URL Shopify -> bonnes pages
-  RewriteRule ^products/towel/?$ /produit.html [L,R=301]
-  RewriteRule ^products/.*$ /produit.html [L,R=301]
-  RewriteRule ^collections/.*$ /produit.html [L,R=301]
-  RewriteRule ^pages/contact/?$ /contact.html [L,R=301]
-  RewriteRule ^pages/faq/?$ /faq.html [L,R=301]
+  RewriteRule ^products/towel/?$ https://www.mygymcorner.com/produit.html [L,R=301]
+  RewriteRule ^products/.*$ https://www.mygymcorner.com/produit.html [L,R=301]
+  RewriteRule ^collections/.*$ https://www.mygymcorner.com/produit.html [L,R=301]
+  RewriteRule ^pages/contact/?$ https://www.mygymcorner.com/contact.html [L,R=301]
+  RewriteRule ^pages/faq/?$ https://www.mygymcorner.com/faq.html [L,R=301]
 
   # Ancienne landing page (supprimee) -> page produit
-  RewriteRule ^landing\.html$ /produit.html [L,R=301]
-  RewriteRule ^policies/refund-policy/?$ /cgv.html [L,R=301]
-  RewriteRule ^policies/terms-of-service/?$ /cgv.html [L,R=301]
-  RewriteRule ^policies/shipping-policy/?$ /cgv.html [L,R=301]
-  RewriteRule ^policies/privacy-policy/?$ /confidentialite.html [L,R=301]
-  RewriteRule ^policies/legal-notice/?$ /mentions-legales.html [L,R=301]
-  RewriteRule ^policies(/.*)?$ /cgv.html [L,R=301]
-  RewriteRule ^(blogs|pages)(/.*)?$ / [L,R=301]
+  RewriteRule ^landing\.html$ https://www.mygymcorner.com/produit.html [L,R=301]
+  RewriteRule ^policies/refund-policy/?$ https://www.mygymcorner.com/cgv.html [L,R=301]
+  RewriteRule ^policies/terms-of-service/?$ https://www.mygymcorner.com/cgv.html [L,R=301]
+  RewriteRule ^policies/shipping-policy/?$ https://www.mygymcorner.com/cgv.html [L,R=301]
+  RewriteRule ^policies/privacy-policy/?$ https://www.mygymcorner.com/confidentialite.html [L,R=301]
+  RewriteRule ^policies/legal-notice/?$ https://www.mygymcorner.com/mentions-legales.html [L,R=301]
+  RewriteRule ^policies(/.*)?$ https://www.mygymcorner.com/cgv.html [L,R=301]
+  RewriteRule ^(blogs|pages)(/.*)?$ https://www.mygymcorner.com/ [L,R=301]
 </IfModule>
 
 # ---------- Page 404 personnalisee ----------

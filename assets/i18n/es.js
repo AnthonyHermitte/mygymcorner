@@ -548,5 +548,7 @@ GC_I18N({
   "4. Données personnelles et cookies": "4. Datos personales y cookies",
   "5. Conditions de vente": "5. Condiciones de venta",
   "6. Médiation de la consommation": "6. Mediación de consumo",
-  "7. Contact": "7. Contacto"
+  "7. Contact": "7. Contacto",
+  ", ou au moyen du formulaire type ci-dessous. Il renvoie ensuite le produit, sans retard excessif et au plus tard 14 jours après avoir communiqué sa décision, à l'adresse du vendeur : 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France.": ", o mediante el formulario tipo que figura a continuación. A continuación, devuelve el producto sin demora indebida y, a más tardar, 14 días después de haber comunicado su decisión, a la dirección del vendedor: 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France.",
+  "(CJdropshipping) et les transporteurs : nom, adresse de livraison et téléphone, uniquement pour expédier le colis. Ce prestataire est situé hors de l'Union européenne (Chine) : ces données lui sont transmises uniquement parce que c'est nécessaire à l'exécution de votre commande (article 49.1.b du RGPD).": "(CJdropshipping) y los transportistas: nombre, dirección de entrega y teléfono, únicamente para enviar el paquete. Este proveedor está situado fuera de la Unión Europea (China): estos datos se le transmiten únicamente porque es necesario para ejecutar tu pedido (artículo 49.1.b del RGPD)."
 });

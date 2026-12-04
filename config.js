@@ -67,8 +67,8 @@ window.GC_CONFIG = {
 
   shipping: {
     countries: ["France", "Belgique", "Luxembourg"],
-    delay: "8 à 10 jours ouvrés",        // ← délai estimé, à confirmer
-    price: "[À COMPLÉTER]"               // ex. "Offerte" ou "4,90 €"
+    delay: "10 à 12 jours ouvrés",       // ← délai estimé
+    price: "0 €"                         // ex. "0 €" ou "4,90 €"
   },
 
   // Droit de rétractation légal (ne pas descendre sous 14 jours)
@@ -81,10 +81,10 @@ window.GC_CONFIG = {
 
   // Réseaux sociaux : collez l'URL complète. Vide = icône masquée.
   socials: {
-    instagram: "",
-    tiktok: "",
-    youtube: "",
+    instagram: "https://www.instagram.com/mygymcorner/",
+    tiktok: "https://www.tiktok.com/@mygymcorner",
+    youtube: "https://www.youtube.com/@mygymcorner",
     facebook: "",
-    x: ""
+    x: "https://x.com/mygymcorner"
   }
 };

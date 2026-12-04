@@ -372,8 +372,9 @@ html:not(.js) .preloader, html.no-preloader .preloader { display: none; }
 /* --- 02 La solution --- */
 .solution__grid { align-items: start; }
 .solution__media { grid-column: 1 / span 6; position: sticky; top: calc(var(--header-h) + 4vh); height: calc(100svh - var(--header-h) - 8vh); }
-.solution__frame { position: relative; height: 100%; border-radius: var(--radius); overflow: hidden; background: var(--graphite); }
+.solution__frame { position: relative; height: 100%; border-radius: var(--radius); overflow: hidden; background: #111113; }
 .solution__img { position: absolute; inset: 0; }
+.solution__img picture { display: block; width: 100%; height: 100%; }
 .solution__img img { width: 100%; height: 100%; object-fit: cover; }
 .solution__img:not(:first-child) { clip-path: inset(100% 0 0 0); }
 .solution__counter {

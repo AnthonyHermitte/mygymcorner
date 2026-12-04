@@ -53,7 +53,7 @@ window.GC = window.GC || {};
     // même dossier que ce script (fonctionne aussi pour la page 404, servie à n'importe quelle adresse)
     var me = document.currentScript && document.currentScript.src;
     var base = me ? me.replace(/js\/i18n\.js.*$/, 'i18n/') : 'assets/i18n/';
-    document.write('<script src="' + base + lang + '.js?v=20261202"><\/script>');
+    document.write('<script src="' + base + lang + '.js?v=20261204"><\/script>');
     setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 2500); // sécurité
   }
 

@@ -530,8 +530,8 @@ GC_I18N({
   "À l'attention de HERMITE Anthony (GYMCORNER), 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France, e-mail :": "Ter attentie van HERMITE Anthony (GYMCORNER), 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France, e-mail:",
   "Dernière mise à jour : 4 décembre 2026": "Laatst bijgewerkt: 4 december 2026",
   "HERMITE Anthony, GYMCORNER, 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France — contact :": "HERMITE Anthony, GYMCORNER, 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France — contact:",
-  "48 h maximum": "Maximaal 48 uur",
-  "avec votre numéro de commande (et des photos si le colis est abîmé). Nous revenons vers vous sous 48 h maximum.": "met je bestelnummer (en foto's als het pakket beschadigd is). We reageren binnen maximaal 48 uur.",
+  "24 h maximum": "Maximaal 24 uur",
+  "avec votre numéro de commande (et des photos si le colis est abîmé). Nous revenons vers vous sous 24 h maximum.": "met je bestelnummer (en foto's als het pakket beschadigd is). We reageren binnen maximaal 24 uur.",
   "Frais de retour : 0 €. Détails dans nos": "Retourkosten: € 0. Details in onze",
   "Oui, grâce au droit de rétractation : renvoyez-nous la serviette dans les 14 jours suivant la réception (frais de retour : 0 €). Dès réception, nous vous envoyons une nouvelle serviette dans la taille ou la couleur de votre choix.": "Ja, via het herroepingsrecht: stuur de handdoek binnen 14 dagen na ontvangst terug (retourkosten: € 0). Zodra we hem ontvangen, sturen we je een nieuwe handdoek in de maat of kleur van je keuze.",
   "Écrivez-nous d'abord en indiquant votre numéro de commande et la variante souhaitée.": "Schrijf ons eerst met je bestelnummer en de gewenste variant.",
@@ -541,5 +541,12 @@ GC_I18N({
   "TVA : TVA non applicable, art. 293 B du CGI": "Btw: btw niet van toepassing, art. 293 B van het Franse belastingwetboek",
   "Directeur de la publication : HERMITE Anthony": "Verantwoordelijke uitgever: HERMITE Anthony",
   "Téléphone : 1007": "Telefoon: 1007",
-  "jours après réception, sans justification. Frais de retour : 0 €.": "dagen na ontvangst, zonder opgaaf van reden. Retourkosten: € 0."
+  "jours après réception, sans justification. Frais de retour : 0 €.": "dagen na ontvangst, zonder opgaaf van reden. Retourkosten: € 0.",
+  "Merci, nous vous répondons par e-mail sous 24 h.": "Bedankt, we antwoorden binnen 24 uur per e-mail.",
+  "2. Propriété intellectuelle": "2. Intellectuele eigendom",
+  "3. Paiements": "3. Betalingen",
+  "4. Données personnelles et cookies": "4. Persoonsgegevens en cookies",
+  "5. Conditions de vente": "5. Verkoopvoorwaarden",
+  "6. Médiation de la consommation": "6. Consumentenbemiddeling",
+  "7. Contact": "7. Contact"
 });

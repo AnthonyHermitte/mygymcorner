@@ -530,8 +530,8 @@ GC_I18N({
   "À l'attention de HERMITE Anthony (GYMCORNER), 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France, e-mail :": "A la atención de HERMITE Anthony (GYMCORNER), 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France, correo electrónico:",
   "Dernière mise à jour : 4 décembre 2026": "Última actualización: 4 de diciembre de 2026",
   "HERMITE Anthony, GYMCORNER, 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France — contact :": "HERMITE Anthony, GYMCORNER, 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France — contacto:",
-  "48 h maximum": "48 h como máximo",
-  "avec votre numéro de commande (et des photos si le colis est abîmé). Nous revenons vers vous sous 48 h maximum.": "con tu número de pedido (y fotos si el paquete está dañado). Te respondemos en 48 h como máximo.",
+  "24 h maximum": "24 h como máximo",
+  "avec votre numéro de commande (et des photos si le colis est abîmé). Nous revenons vers vous sous 24 h maximum.": "con tu número de pedido (y fotos si el paquete está dañado). Te respondemos en 24 h como máximo.",
   "Frais de retour : 0 €. Détails dans nos": "Gastos de devolución: 0 €. Detalles en nuestras",
   "Oui, grâce au droit de rétractation : renvoyez-nous la serviette dans les 14 jours suivant la réception (frais de retour : 0 €). Dès réception, nous vous envoyons une nouvelle serviette dans la taille ou la couleur de votre choix.": "Sí, gracias al derecho de desistimiento: devuélvenos la toalla en los 14 días siguientes a la recepción (gastos de devolución: 0 €). En cuanto la recibamos, te enviamos una toalla nueva en la talla o el color que elijas.",
   "Écrivez-nous d'abord en indiquant votre numéro de commande et la variante souhaitée.": "Escríbenos primero indicando tu número de pedido y la variante que deseas.",
@@ -541,5 +541,12 @@ GC_I18N({
   "TVA : TVA non applicable, art. 293 B du CGI": "IVA: IVA no aplicable, art. 293 B del Código General de Impuestos francés",
   "Directeur de la publication : HERMITE Anthony": "Director de la publicación: HERMITE Anthony",
   "Téléphone : 1007": "Teléfono: 1007",
-  "jours après réception, sans justification. Frais de retour : 0 €.": "días tras la recepción, sin justificación. Gastos de devolución: 0 €."
+  "jours après réception, sans justification. Frais de retour : 0 €.": "días tras la recepción, sin justificación. Gastos de devolución: 0 €.",
+  "Merci, nous vous répondons par e-mail sous 24 h.": "Gracias, te responderemos por correo electrónico en 24 h.",
+  "2. Propriété intellectuelle": "2. Propiedad intelectual",
+  "3. Paiements": "3. Pagos",
+  "4. Données personnelles et cookies": "4. Datos personales y cookies",
+  "5. Conditions de vente": "5. Condiciones de venta",
+  "6. Médiation de la consommation": "6. Mediación de consumo",
+  "7. Contact": "7. Contacto"
 });

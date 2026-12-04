@@ -530,8 +530,8 @@ GC_I18N({
   "À l'attention de HERMITE Anthony (GYMCORNER), 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France, e-mail :": "For the attention of HERMITE Anthony (GYMCORNER), 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France, e-mail:",
   "Dernière mise à jour : 4 décembre 2026": "Last updated: 4 December 2026",
   "HERMITE Anthony, GYMCORNER, 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France — contact :": "HERMITE Anthony, GYMCORNER, 89 Traverse Saint-Jean, 83470 Saint-Maximin-la-Sainte-Baume, France — contact:",
-  "48 h maximum": "48 h maximum",
-  "avec votre numéro de commande (et des photos si le colis est abîmé). Nous revenons vers vous sous 48 h maximum.": "with your order number (and photos if the parcel is damaged). We get back to you within 48 h maximum.",
+  "24 h maximum": "24 h maximum",
+  "avec votre numéro de commande (et des photos si le colis est abîmé). Nous revenons vers vous sous 24 h maximum.": "with your order number (and photos if the parcel is damaged). We get back to you within 24 h maximum.",
   "Frais de retour : 0 €. Détails dans nos": "Return costs: €0. Details in our",
   "Oui, grâce au droit de rétractation : renvoyez-nous la serviette dans les 14 jours suivant la réception (frais de retour : 0 €). Dès réception, nous vous envoyons une nouvelle serviette dans la taille ou la couleur de votre choix.": "Yes, through the right of withdrawal: send the towel back to us within 14 days of receipt (return costs: €0). As soon as we receive it, we send you a new towel in the size or colour of your choice.",
   "Écrivez-nous d'abord en indiquant votre numéro de commande et la variante souhaitée.": "Write to us first with your order number and the variant you want.",
@@ -541,5 +541,12 @@ GC_I18N({
   "TVA : TVA non applicable, art. 293 B du CGI": "VAT: VAT not applicable, art. 293 B of the French General Tax Code",
   "Directeur de la publication : HERMITE Anthony": "Publication director: HERMITE Anthony",
   "Téléphone : 1007": "Phone: 1007",
-  "jours après réception, sans justification. Frais de retour : 0 €.": "days after receipt, no reason needed. Return costs: €0."
+  "jours après réception, sans justification. Frais de retour : 0 €.": "days after receipt, no reason needed. Return costs: €0.",
+  "Merci, nous vous répondons par e-mail sous 24 h.": "Thank you, we will reply by e-mail within 24 h.",
+  "2. Propriété intellectuelle": "2. Intellectual property",
+  "3. Paiements": "3. Payments",
+  "4. Données personnelles et cookies": "4. Personal data and cookies",
+  "5. Conditions de vente": "5. Terms of sale",
+  "6. Médiation de la consommation": "6. Consumer mediation",
+  "7. Contact": "7. Contact"
 });

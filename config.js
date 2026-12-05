@@ -45,10 +45,10 @@ window.GC_CONFIG = {
      - sku : référence fournisseur CJ, pour vous y retrouver.
      ------------------------------------------------------------------- */
   variants: {
-    "noir-40x100": { color: "Noir", size: "40×100 cm", price: 22.90, sku: "CJMJ307234101AZ", stripeLink: "https://buy.stripe.com/REMPLACER", paypalLink: "" },
-    "noir-50x135": { color: "Noir", size: "50×135 cm", price: 25.90, sku: "CJMJ307234102BY", stripeLink: "https://buy.stripe.com/REMPLACER", paypalLink: "" },
-    "gris-40x100": { color: "Gris", size: "40×100 cm", price: 22.90, sku: "CJMJ307234103CX", stripeLink: "https://buy.stripe.com/REMPLACER", paypalLink: "" },
-    "gris-50x135": { color: "Gris", size: "50×135 cm", price: 25.90, sku: "CJMJ307234104DW", stripeLink: "https://buy.stripe.com/REMPLACER", paypalLink: "" }
+    "noir-40x100": { color: "Noir", size: "40×100 cm", price: 22.90, sku: "CJMJ307234101AZ", stripeLink: "https://buy.stripe.com/5kQdR3a0I69l6JAggt9oc00", paypalLink: "" },
+    "noir-50x135": { color: "Noir", size: "50×135 cm", price: 25.90, sku: "CJMJ307234102BY", stripeLink: "https://buy.stripe.com/28EcMZgp6eFRaZQ5BP9oc01", paypalLink: "" },
+    "gris-40x100": { color: "Gris", size: "40×100 cm", price: 22.90, sku: "CJMJ307234103CX", stripeLink: "https://buy.stripe.com/cNicMZ1uc55h4Bs4xL9oc02", paypalLink: "" },
+    "gris-50x135": { color: "Gris", size: "50×135 cm", price: 25.90, sku: "CJMJ307234104DW", stripeLink: "https://buy.stripe.com/3cIeV7dcU55hec23tH9oc03", paypalLink: "" }
   },
 
   // Pastilles de couleur (code hex affiché dans le sélecteur)
